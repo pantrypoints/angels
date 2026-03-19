@@ -1,3 +1,10 @@
+---
+title: "Who runs Angel's Shelter?"
+category: "About"
+weight: 22
+---
+
+
 Angel's Shelter was begun by Aster Bedico as a place for animals left behind after the Taal volcano exploded in 2020. These were rescued by PETA and passed on to him for care. 
 
 Afterwards, he discovered many unwanted animals, such as blind dogs, kittens on the streets, 

@@ -11,8 +11,9 @@ summaryLength = 40
   tagline = "Every Animal Deserves a Forever Home"
   facebook = "https://www.facebook.com/p/Angels-Shelter-100081656782516/"
   email = ""
+  image = "/a/kit2.jpg"
   phone = ""
-  video = "/dog.mp4"
+  video = "/cat.mp4"
   address = "Binan, Laguna, Philippines"
 
 [build]

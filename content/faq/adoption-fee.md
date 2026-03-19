@@ -1,7 +1,7 @@
 ---
 title: "Is there an adoption fee?"
 category: "Adoption"
-weight: 2
+weight: 6
 ---
 
 Yes, we charge a modest adoption fee to help cover the cost of the animal's care while at the shelter. This includes:

@@ -1,7 +1,7 @@
 ---
 title: "What is the adoption process?"
 category: "Adoption"
-weight: 1
+weight: 4
 ---
 
 Our adoption process is simple and designed to make sure every animal goes to a loving, permanent home:

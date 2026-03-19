@@ -1,7 +1,7 @@
 ---
 title: "Can I surrender an animal to the shelter?"
 category: "Surrender & Rescue"
-weight: 4
+weight: 13
 ---
 
 We accept animal surrenders on a **space-available basis**. If you are unable to keep your pet and need to find them a new home, please reach out to us first — we will do our best to help.

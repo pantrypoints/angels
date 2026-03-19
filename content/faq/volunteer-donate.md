@@ -1,7 +1,7 @@
 ---
 title: "How can I volunteer or donate?"
 category: "Get Involved"
-weight: 5
+weight: 15
 ---
 
 We are always grateful for community support! Here's how you can help:

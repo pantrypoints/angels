@@ -1,7 +1,7 @@
 ---
 title: "What are the requirements to adopt?"
 category: "Adoption"
-weight: 3
+weight: 11
 ---
 
 We want every adoption to be a lasting, happy match. Our requirements are:
