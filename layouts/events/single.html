@@ -1,0 +1,87 @@
+{{ define "main" }}
+<article class="max-w-4xl mx-auto px-4 py-12">
+  <!-- Breadcrumb -->
+  <nav class="flex items-center gap-2 text-sm text-slate-400 mb-8">
+    <a href="/" class="hover:text-teal-500 transition-colors">Home</a>
+    <span>/</span>
+    <a href="/events/" class="hover:text-teal-500 transition-colors">Events</a>
+    <span>/</span>
+    <span class="text-slate-600 dark:text-slate-300 truncate">{{ .Title }}</span>
+  </nav>
+
+  <div class="md:flex gap-12">
+    <!-- Main Content -->
+    <div class="flex-1">
+      {{ with .Params.image }}
+      <img src="{{ . }}" alt="{{ $.Title }}" class="w-full h-64 object-cover rounded-3xl mb-8 shadow-xl">
+      {{ end }}
+
+      <h1 class="text-4xl font-bold text-slate-900 dark:text-white mb-4">{{ .Title }}</h1>
+      {{ with .Params.description }}
+      <p class="text-xl text-slate-500 dark:text-slate-400 mb-8">{{ . }}</p>
+      {{ end }}
+
+      <div class="content-area">
+        {{ .Content }}
+      </div>
+    </div>
+
+    <!-- Event Details Card -->
+    <aside class="md:w-72 flex-shrink-0 mt-8 md:mt-0">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-6 sticky top-24 space-y-5">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-700 pb-4">Event Details</h3>
+
+        {{ with .Params.eventDate }}
+        {{ $d := time . }}
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center text-teal-600 dark:text-teal-400 flex-shrink-0">
+            📅
+          </div>
+          <div>
+            <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Date & Time</p>
+            <p class="font-semibold text-slate-900 dark:text-white">{{ $d.Format "Monday, January 2, 2006" }}</p>
+            <p class="text-sm text-slate-500">{{ $d.Format "3:04 PM" }}</p>
+          </div>
+        </div>
+        {{ end }}
+
+        {{ with .Params.location }}
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/40 flex items-center justify-center text-sky-600 dark:text-sky-400 flex-shrink-0">
+            📍
+          </div>
+          <div>
+            <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Location</p>
+            <p class="font-semibold text-slate-900 dark:text-white">{{ . }}</p>
+          </div>
+        </div>
+        {{ end }}
+
+        {{ with .Params.organizer }}
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center text-teal-600 dark:text-teal-400 flex-shrink-0">
+            👤
+          </div>
+          <div>
+            <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Organizer</p>
+            <p class="font-semibold text-slate-900 dark:text-white">{{ . }}</p>
+          </div>
+        </div>
+        {{ end }}
+
+        {{ if .Params.freeEntry }}
+        <div class="flex items-center gap-3 p-3 bg-teal-50 dark:bg-teal-900/20 rounded-xl">
+          <span class="text-xl">🎟️</span>
+          <span class="font-semibold text-teal-700 dark:text-teal-300">Free Entry</span>
+        </div>
+        {{ end }}
+
+        <a href="{{ .Site.Params.facebook }}" target="_blank" rel="noopener"
+           class="block w-full text-center py-3 px-5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white font-bold transition-colors shadow-md shadow-teal-500/20">
+          RSVP on Facebook
+        </a>
+      </div>
+    </aside>
+  </div>
+</article>
+{{ end }}

@@ -1,0 +1,62 @@
+{{ define "main" }}
+{{ partial "hero.html" . }}
+
+<section class="max-w-6xl mx-auto px-4 py-16">
+  <!-- Featured Post -->
+  {{ with (index .Pages 0) }}
+  <a href="{{ .RelPermalink }}" class="group block mb-16 bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden md:flex">
+    {{ with .Params.image }}
+    <img src="{{ . }}" alt="{{ $.Title }}" class="w-full md:w-1/2 h-64 md:h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+    {{ else }}
+    <div class="w-full md:w-1/2 h-64 md:h-auto bg-gradient-to-br from-teal-400 to-sky-500 flex items-center justify-center">
+      <span class="text-8xl">📝</span>
+    </div>
+    {{ end }}
+    <div class="p-8 md:p-10 flex flex-col justify-center">
+      <span class="inline-block mb-3 px-3 py-1 text-xs font-bold tracking-wider uppercase rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300 w-fit">Featured</span>
+      <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-teal-500 transition-colors">{{ .Title }}</h2>
+      {{ with .Params.description }}
+      <p class="text-slate-500 dark:text-slate-400 mb-5 line-clamp-3">{{ . }}</p>
+      {{ end }}
+      <div class="flex items-center gap-4 text-sm text-slate-400">
+        {{ with .Params.author }}<span class="flex items-center gap-1">✍️ {{ . }}</span>{{ end }}
+        <span>{{ .Date.Format "Jan 2, 2006" }}</span>
+        <span>{{ math.Round (div (countwords .Content | float) 200.0) }} min read</span>
+      </div>
+    </div>
+  </a>
+  {{ end }}
+
+  <!-- Post Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {{ range (after 1 .Pages) }}
+    <a href="{{ .RelPermalink }}" class="group bg-white dark:bg-slate-800 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
+      {{ with .Params.image }}
+      <img src="{{ . }}" alt="{{ $.Title }}" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+      {{ else }}
+      <div class="w-full h-48 bg-gradient-to-br from-sky-400 to-teal-500 flex items-center justify-center">
+        <span class="text-5xl">📝</span>
+      </div>
+      {{ end }}
+      <div class="p-6 flex flex-col flex-1">
+        <div class="flex flex-wrap gap-2 mb-3">
+          {{ range .Params.tags }}
+          <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300">{{ . }}</span>
+          {{ end }}
+        </div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-teal-500 transition-colors">{{ .Title }}</h2>
+        {{ with .Params.description }}
+        <p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-3 flex-1">{{ . }}</p>
+        {{ end }}
+        <div class="flex items-center gap-3 mt-4 pt-4 border-t border-slate-100 dark:border-slate-700 text-xs text-slate-400">
+          {{ with .Params.author }}<span>✍️ {{ . }}</span>{{ end }}
+          <span class="ml-auto">{{ .Date.Format "Jan 2, 2006" }}</span>
+        </div>
+      </div>
+    </a>
+    {{ end }}
+  </div>
+</section>
+
+{{ partial "sponsors.html" . }}
+{{ end }}

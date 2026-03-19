@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tags on Angel&#39;s Shelter</title>
+    <link>http://localhost:1313/tags/</link>
+    <description>Recent content in Tags on Angel&#39;s Shelter</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>© 2026 Angel&#39;s Shelter. All rights reserved.</copyright>
+    <lastBuildDate>Wed, 02 Feb 2022 11:22:16 +0600</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Food Rescue</title>
+      <link>http://localhost:1313/tags/food-rescue/</link>
+      <pubDate>Wed, 02 Feb 2022 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/tags/food-rescue/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Past Event</title>
+      <link>http://localhost:1313/tags/past-event/</link>
+      <pubDate>Wed, 02 Feb 2022 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/tags/past-event/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Adoption Advice</title>
+      <link>http://localhost:1313/tags/adoption-advice/</link>
+      <pubDate>Fri, 17 Dec 2021 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/tags/adoption-advice/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>First-Time Owners</title>
+      <link>http://localhost:1313/tags/first-time-owners/</link>
+      <pubDate>Fri, 17 Dec 2021 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/tags/first-time-owners/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Tips</title>
+      <link>http://localhost:1313/tags/tips/</link>
+      <pubDate>Fri, 17 Dec 2021 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/tags/tips/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

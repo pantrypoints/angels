@@ -1,0 +1,101 @@
+{{ define "main" }}
+{{ partial "hero.html" . }}
+
+<section class="max-w-3xl mx-auto px-4 py-16">
+  {{ with .Content }}
+  <div class="content-area mb-12">{{ . }}</div>
+  {{ end }}
+
+  <!-- Category groups -->
+  {{ $categories := slice }}
+  {{ range .Pages }}
+    {{ with .Params.category }}
+      {{ if not (in $categories .) }}
+        {{ $categories = $categories | append . }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  {{ if $categories }}
+    {{ range $categories }}
+    {{ $cat := . }}
+    <div class="mb-12">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+        <span class="w-6 h-1 bg-teal-500 rounded-full inline-block"></span>
+        {{ . }}
+      </h2>
+      <div class="space-y-3" id="faq-{{ . | urlize }}">
+        {{ range (where $.Pages "Params.category" $cat) }}
+        {{ $id := .Title | urlize }}
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm overflow-hidden border border-slate-100 dark:border-slate-700">
+          <button
+            onclick="toggleFaq('{{ $id }}')"
+            class="w-full text-left px-6 py-5 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors"
+            aria-expanded="false"
+            aria-controls="answer-{{ $id }}"
+          >
+            <span class="font-semibold text-slate-900 dark:text-white">{{ .Title }}</span>
+            <svg id="icon-{{ $id }}" class="w-5 h-5 text-teal-500 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="answer-{{ $id }}" class="hidden px-6 pb-6">
+            <div class="content-area text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-700">
+              {{ .Content }}
+              {{ if not .Content }}{{ .Params.answer }}{{ end }}
+            </div>
+          </div>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+
+  {{ else }}
+    <!-- No categories, flat list -->
+    <div class="space-y-3">
+      {{ range .Pages }}
+      {{ $id := .Title | urlize }}
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm overflow-hidden border border-slate-100 dark:border-slate-700">
+        <button
+          onclick="toggleFaq('{{ $id }}')"
+          class="w-full text-left px-6 py-5 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors"
+        >
+          <span class="font-semibold text-slate-900 dark:text-white">{{ .Title }}</span>
+          <svg id="icon-{{ $id }}" class="w-5 h-5 text-teal-500 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div id="answer-{{ $id }}" class="hidden px-6 pb-6">
+          <div class="content-area text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-700">
+            {{ .Content }}
+            {{ if not .Content }}{{ .Params.answer }}{{ end }}
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  {{ end }}
+
+  <!-- Contact CTA -->
+  <div class="mt-16 p-8 bg-gradient-to-br from-teal-50 to-sky-50 dark:from-teal-900/20 dark:to-sky-900/20 rounded-3xl text-center border border-teal-100 dark:border-teal-800/30">
+    <div class="text-4xl mb-3">💬</div>
+    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Still have questions?</h3>
+    <p class="text-slate-500 dark:text-slate-400 mb-5">We're happy to help! Reach out and we'll get back to you soon.</p>
+    <a href="mailto:{{ .Site.Params.email }}"
+       class="inline-block py-3 px-8 rounded-xl bg-teal-500 hover:bg-teal-600 text-white font-bold transition-colors shadow-md shadow-teal-500/20">
+      Contact Us
+    </a>
+  </div>
+</section>
+
+<script>
+function toggleFaq(id) {
+  const answer = document.getElementById('answer-' + id);
+  const icon = document.getElementById('icon-' + id);
+  const isHidden = answer.classList.contains('hidden');
+  answer.classList.toggle('hidden', !isHidden);
+  if (icon) icon.style.transform = isHidden ? 'rotate(180deg)' : '';
+}
+</script>
+{{ end }}

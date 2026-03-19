@@ -1,0 +1,91 @@
+{{ define "main" }}
+{{ partial "hero.html" . }}
+
+<section class="py-12 lg:py-20 bg-white dark:bg-slate-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Filter Tabs -->
+    <div class="flex flex-wrap gap-2 justify-center mb-10" id="filter-tabs">
+      <button data-filter="all"
+              class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-teal-500 to-sky-500 text-white shadow-md transition-all duration-200">
+        🐾 All Animals
+      </button>
+      <button data-filter="dog"
+              class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-teal-50 dark:hover:bg-teal-900/20 hover:text-teal-700 dark:hover:text-teal-400 transition-all duration-200">
+        🐕 Dogs
+      </button>
+      <button data-filter="cat"
+              class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-sky-50 dark:hover:bg-sky-900/20 hover:text-sky-700 dark:hover:text-sky-400 transition-all duration-200">
+        🐈 Cats
+      </button>
+      <button data-filter="bird"
+              class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-amber-900/20 hover:text-amber-700 dark:hover:text-amber-400 transition-all duration-200">
+        🐦 Birds
+      </button>
+      <button data-filter="other"
+              class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-pink-50 dark:hover:bg-pink-900/20 hover:text-pink-700 dark:hover:text-pink-400 transition-all duration-200">
+        🐾 Others
+      </button>
+    </div>
+
+    <!-- Count -->
+    <p class="text-center text-sm text-slate-400 dark:text-slate-500 mb-6">
+      <span id="visible-count">{{ len .Pages }}</span> animals available for adoption
+    </p>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="animals-grid">
+      {{ range .Pages }}
+      <div class="animal-item" data-species="{{ lower (.Params.species | default "other") }}">
+        {{ partial "animal-card.html" . }}
+      </div>
+      {{ end }}
+    </div>
+
+    {{ if not .Pages }}
+    <div class="text-center py-20">
+      <div class="text-7xl mb-5">🐾</div>
+      <h3 class="text-xl font-bold text-slate-600 dark:text-slate-400 mb-2">No animals listed yet</h3>
+      <p class="text-slate-400 dark:text-slate-500 text-sm">Check back soon — new animals arrive all the time!</p>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+{{ partial "sponsors.html" . }}
+
+<script>
+(function() {
+  var knownSpecies = ['dog','cat','bird'];
+  var btns  = document.querySelectorAll('.filter-btn');
+  var items = document.querySelectorAll('.animal-item');
+  var countEl = document.getElementById('visible-count');
+
+  function setActive(btn) {
+    btns.forEach(function(b) {
+      b.classList.remove('bg-gradient-to-r','from-teal-500','to-sky-500','text-white','shadow-md');
+      b.classList.add('bg-slate-100','dark:bg-slate-800','text-slate-600','dark:text-slate-400');
+    });
+    btn.classList.add('bg-gradient-to-r','from-teal-500','to-sky-500','text-white','shadow-md');
+    btn.classList.remove('bg-slate-100','dark:bg-slate-800','text-slate-600','dark:text-slate-400');
+  }
+
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var filter = btn.dataset.filter;
+      setActive(btn);
+      var visible = 0;
+      items.forEach(function(item) {
+        var sp = item.dataset.species;
+        var show = filter === 'all'
+          || (filter === 'other' && knownSpecies.indexOf(sp) === -1)
+          || sp === filter;
+        item.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      if (countEl) countEl.textContent = visible;
+    });
+  });
+})();
+</script>
+{{ end }}

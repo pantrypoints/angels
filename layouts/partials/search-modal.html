@@ -1,0 +1,61 @@
+<!-- Search Modal -->
+<div id="search-modal" class="fixed inset-0 z-[200] hidden" role="dialog" aria-modal="true" aria-label="Search">
+
+  <!-- Backdrop -->
+  <div id="search-overlay" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
+
+  <!-- Panel -->
+  <div class="relative z-10 max-w-xl w-full mx-auto mt-16 sm:mt-24 px-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl shadow-slate-950/40 border border-slate-200 dark:border-slate-700 overflow-hidden">
+
+      <!-- Input Row -->
+      <div class="flex items-center gap-3 px-5 py-4 border-b border-slate-100 dark:border-slate-700">
+        <svg class="w-5 h-5 text-teal-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input id="search-input" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Search animals, blog posts, events…"
+               class="flex-1 outline-none bg-transparent text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-base">
+        <div class="flex items-center gap-2">
+          <kbd class="hidden sm:inline-flex px-2 py-0.5 text-xs text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-700 rounded font-mono">ESC</kbd>
+          <button id="search-close" class="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Results container -->
+      <div id="search-results" class="max-h-[60vh] overflow-y-auto">
+        <!-- Empty state -->
+        <div id="search-empty" class="py-12 text-center text-slate-400 dark:text-slate-500">
+          <div class="text-5xl mb-3">🔍</div>
+          <p class="text-sm font-medium">Start typing to search…</p>
+          <p class="text-xs mt-1 opacity-60">Search by title, author, or description</p>
+        </div>
+
+        <!-- No results -->
+        <div id="search-no-results" class="py-12 text-center text-slate-400 dark:text-slate-500 hidden">
+          <div class="text-5xl mb-3">😢</div>
+          <p class="text-sm font-medium">No results found</p>
+          <p class="text-xs mt-1 opacity-60">Try different keywords</p>
+        </div>
+
+        <!-- Results list -->
+        <ul id="search-list" class="py-2 divide-y divide-slate-50 dark:divide-slate-700/50"></ul>
+      </div>
+
+      <!-- Footer hint -->
+      <div class="px-5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+        <span class="text-xs text-slate-400 dark:text-slate-500">
+          <kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded text-slate-500 dark:text-slate-400 font-mono mr-1">↑↓</kbd> navigate
+          <kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded text-slate-500 dark:text-slate-400 font-mono mx-1">↵</kbd> open
+        </span>
+        <span class="text-xs text-slate-400 dark:text-slate-500">
+          <kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded text-slate-500 dark:text-slate-400 font-mono">Ctrl K</kbd> to open
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

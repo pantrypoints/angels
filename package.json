@@ -1,0 +1,16 @@
+{
+  "name": "angels-shelter",
+  "version": "1.0.0",
+  "description": "Angel's Shelter — Animal Rescue & Adoption",
+  "scripts": {
+    "dev": "concurrently \"bun run tw:watch\" \"hugo server --disableFastRender --bind 0.0.0.0\"",
+    "build": "bun run tw:build && hugo --minify",
+    "tw:watch": "bunx @tailwindcss/cli -i ./assets/css/input.css -o ./static/css/main.css --watch",
+    "tw:build": "bunx @tailwindcss/cli -i ./assets/css/input.css -o ./static/css/main.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.1",
+    "tailwindcss": "^4.2.1",
+    "concurrently": "^8.2.2"
+  }
+}

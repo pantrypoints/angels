@@ -1,0 +1,164 @@
+{{ define "main" }}
+
+{{/* Hero */}}
+{{ partial "hero.html" . }}
+
+<!-- {{/* Stats */}}
+<section class="py-12 lg:py-16 bg-white dark:bg-slate-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      {{ range slice
+        (dict "num" "500+" "label" "Animals Rescued"   "color" "teal")
+        (dict "num" "350+" "label" "Happy Adoptions"   "color" "sky")
+        (dict "num" "9+"   "label" "Years of Service"  "color" "teal")
+        (dict "num" "50+"  "label" "Volunteers"        "color" "sky")
+      }}
+      <div class="text-center p-6 rounded-2xl bg-{{ .color }}-50 dark:bg-{{ .color }}-900/20 border border-{{ .color }}-100 dark:border-{{ .color }}-900/40">
+        <div class="text-3xl lg:text-4xl font-bold text-{{ .color }}-600 dark:text-{{ .color }}-400 mb-1">{{ .num }}</div>
+        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">{{ .label }}</div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+ -->
+
+
+ 
+{{/* Featured Animals */}}
+<section class="py-12 lg:py-20 bg-slate-50 dark:bg-slate-800/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-teal-500 dark:text-teal-400 mb-3 px-3 py-1 bg-teal-50 dark:bg-teal-900/20 rounded-full">Animals for Adoption</span>
+      <h2 class="text-3xl lg:text-4xl font-bold text-slate-800 dark:text-slate-100 mb-3">Meet Your New Best Friend</h2>
+      <p class="text-slate-500 dark:text-slate-400 max-w-xl mx-auto text-sm sm:text-base">These amazing animals are waiting for their forever homes. Could one of them be yours?</p>
+    </div>
+
+    {{ $animals  := where .Site.RegularPages "Section" "animals" }}
+    {{ $featured := first 4 (where $animals "Params.status" "available") }}
+    {{ if not $featured }}{{ $featured = first 4 $animals }}{{ end }}
+
+    {{ if $featured }}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+      {{ range $featured }}{{ partial "animal-card.html" . }}{{ end }}
+    </div>
+    {{ end }}
+
+    <div class="text-center">
+      <a href="/animals/"
+         class="inline-flex items-center gap-2 px-8 py-3 border-2 border-teal-500 text-teal-600 dark:text-teal-400 font-bold rounded-2xl hover:bg-teal-500 hover:text-white dark:hover:bg-teal-500 dark:hover:text-white transition-all duration-200">
+        View All Animals
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+{{/* How Adoption Works */}}
+<section class="py-12 lg:py-20 bg-white dark:bg-slate-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-500 dark:text-sky-400 mb-3 px-3 py-1 bg-sky-50 dark:bg-sky-900/20 rounded-full">Simple Process</span>
+      <h2 class="text-3xl lg:text-4xl font-bold text-slate-800 dark:text-slate-100">How Adoption Works</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {{ range slice
+        (dict "step" "1" "emoji" "🔍" "color" "teal" "title" "Browse Animals"   "desc" "Explore our available animals and find the perfect match for your lifestyle and heart.")
+        (dict "step" "2" "emoji" "📋" "color" "sky"  "title" "Apply to Adopt"   "desc" "Fill out our simple application form and schedule a meet-and-greet with your potential new companion.")
+        (dict "step" "3" "emoji" "🏠" "color" "teal" "title" "Welcome Home!"    "desc" "After approval, bring your new furry family member home and start a lifetime of unconditional love.")
+      }}
+      <div class="relative text-center p-8 rounded-2xl bg-{{ .color }}-50 dark:bg-{{ .color }}-900/10 border border-{{ .color }}-100 dark:border-{{ .color }}-900/30 hover:shadow-lg transition-shadow duration-300">
+        <div class="absolute -top-3 -right-3 w-8 h-8 bg-gradient-to-br from-{{ .color }}-400 to-{{ .color }}-600 text-white rounded-full flex items-center justify-center text-sm font-bold shadow-md">{{ .step }}</div>
+        <div class="w-16 h-16 bg-gradient-to-br from-{{ .color }}-100 to-{{ .color }}-200 dark:from-{{ .color }}-900/40 dark:to-{{ .color }}-800/40 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner">
+          {{ .emoji }}
+        </div>
+        <h3 class="font-bold text-xl text-slate-800 dark:text-slate-100 mb-2">{{ .title }}</h3>
+        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">{{ .desc }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{/* Upcoming Events */}}
+{{ $events := where .Site.RegularPages "Section" "events" }}
+{{ if $events }}
+<section class="py-12 lg:py-20 bg-slate-50 dark:bg-slate-800/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-500 dark:text-sky-400 mb-3 px-3 py-1 bg-sky-50 dark:bg-sky-900/20 rounded-full">What's Happening</span>
+      <h2 class="text-3xl lg:text-4xl font-bold text-slate-800 dark:text-slate-100">Upcoming Events</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+      {{ range first 3 $events }}
+      <a href="{{ .RelPermalink }}"
+         class="group block p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-sky-300 dark:hover:border-sky-700 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 bg-gradient-to-br from-sky-400 to-cyan-500 rounded-xl flex items-center justify-center text-xl shadow-md flex-shrink-0">📅</div>
+          <div>
+            <div class="text-xs font-bold text-sky-500 dark:text-sky-400 uppercase tracking-wide">
+              {{ with .Params.eventDate }}{{ dateFormat "Jan 2, 2006" . }}{{ else }}{{ dateFormat "Jan 2, 2006" .Date }}{{ end }}
+            </div>
+            {{ with .Params.location }}<div class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">📍 {{ . }}</div>{{ end }}
+          </div>
+        </div>
+        <h3 class="font-bold text-slate-800 dark:text-slate-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors mb-2">{{ .Title }}</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">{{ .Summary | plainify | truncate 110 }}</p>
+      </a>
+      {{ end }}
+    </div>
+    <div class="text-center">
+      <a href="/events/" class="inline-flex items-center gap-2 px-7 py-3 border-2 border-sky-500 text-sky-600 dark:text-sky-400 font-bold rounded-2xl hover:bg-sky-500 hover:text-white dark:hover:bg-sky-500 dark:hover:text-white transition-all duration-200">
+        All Events
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{/* Recent Blog Posts */}}
+{{ $posts := where .Site.RegularPages "Section" "blog" }}
+{{ if $posts }}
+<section class="py-12 lg:py-20 bg-white dark:bg-slate-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-teal-500 dark:text-teal-400 mb-3 px-3 py-1 bg-teal-50 dark:bg-teal-900/20 rounded-full">From the Blog</span>
+      <h2 class="text-3xl lg:text-4xl font-bold text-slate-800 dark:text-slate-100">Latest Stories</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {{ range first 3 $posts }}
+      <a href="{{ .RelPermalink }}" class="group block bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-700 hover:border-teal-200 dark:hover:border-teal-700 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+        <div class="h-40 bg-gradient-to-br from-teal-400 to-sky-500 flex items-center justify-center relative overflow-hidden">
+          {{ with .Params.image }}
+          <img src="{{ . }}" alt="{{ $.Title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          {{ else }}
+          <span class="text-6xl opacity-60 group-hover:scale-110 transition-transform duration-300">✍️</span>
+          {{ end }}
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs text-teal-500 dark:text-teal-400 font-semibold">{{ dateFormat "Jan 2, 2006" .Date }}</span>
+            {{ with .Params.author }}<span class="text-xs text-slate-400 dark:text-slate-500">· {{ . }}</span>{{ end }}
+          </div>
+          <h3 class="font-bold text-slate-800 dark:text-slate-100 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors mb-2">{{ .Title }}</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">{{ .Summary | plainify | truncate 100 }}</p>
+        </div>
+      </a>
+      {{ end }}
+    </div>
+    <div class="text-center mt-8">
+      <a href="/blog/" class="inline-flex items-center gap-2 px-7 py-3 border-2 border-teal-500 text-teal-600 dark:text-teal-400 font-bold rounded-2xl hover:bg-teal-500 hover:text-white dark:hover:bg-teal-500 dark:hover:text-white transition-all duration-200">
+        Read All Posts
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+
+
+{{ partial "sponsors.html" . }}
+
+{{ end }}

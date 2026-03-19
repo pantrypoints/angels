@@ -1,0 +1,37 @@
+{{ $sponsors := .Site.Data.sponsors }}
+{{ if $sponsors }}
+<section class="py-10 lg:py-14 bg-slate-50 dark:bg-slate-800/40 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
+    <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">Our Sponsors & Partners</p>
+  </div>
+
+  <div class="relative overflow-hidden">
+    <!-- Fade masks -->
+    <div class="absolute inset-y-0 left-0  w-24 bg-gradient-to-r from-slate-50  dark:from-slate-800/40 to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-slate-50  dark:from-slate-800/40 to-transparent z-10 pointer-events-none"></div>
+
+    <!-- Scrolling track — content is doubled for seamless loop -->
+<div class="flex items-center animate-marquee gap-6" style="width: max-content;">
+  {{ range $sponsors }}
+  {{ if .url }}
+  <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" 
+     class="flex-shrink-0 flex items-center justify-center w-44 h-20 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 hover:border-teal-300 dark:hover:border-teal-600 hover:shadow-md hover:scale-105 transition-all duration-300 px-5 cursor-pointer select-none"
+     {{ with .image }}style="background-image:url('{{ . }}');background-size:contain;background-repeat:no-repeat;background-position:center;"{{ end }}>
+    {{ if not .image }}
+    <span class="text-sm font-bold text-slate-500 dark:text-slate-400 text-center leading-snug">{{ .name }}</span>
+    {{ end }}
+  </a>
+  {{ else }}
+  <div class="flex-shrink-0 flex items-center justify-center w-44 h-20 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 px-5 cursor-default select-none"
+       {{ with .image }}style="background-image:url('{{ . }}');background-size:contain;background-repeat:no-repeat;background-position:center;"{{ end }}>
+    {{ if not .image }}
+    <span class="text-sm font-bold text-slate-500 dark:text-slate-400 text-center leading-snug">{{ .name }}</span>
+    {{ end }}
+  </div>
+  {{ end }}
+  {{ end }}
+</div>
+    </div>
+  </div>
+</section>
+{{ end }}

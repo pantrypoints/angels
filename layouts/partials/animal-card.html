@@ -1,0 +1,71 @@
+{{ $statusMap  := dict "available" "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300" "pending" "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300" "adopted" "bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-400" }}
+{{ $emojiMap   := dict "dog" "🐕" "cat" "🐈" "bird" "🐦" "rabbit" "🐰" "hamster" "🐹" "turtle" "🐢" "fish" "🐟" }}
+{{ $gradMap    := dict "dog" "from-teal-400 to-emerald-500" "cat" "from-sky-400 to-cyan-500" "bird" "from-amber-400 to-yellow-500" "rabbit" "from-pink-400 to-rose-500" "hamster" "from-orange-400 to-amber-500" "turtle" "from-green-400 to-teal-500" "fish" "from-blue-400 to-indigo-500" }}
+
+{{ $species    := lower (.Params.species | default "dog") }}
+{{ $status     := lower (.Params.status  | default "available") }}
+{{ $emoji      := index $emojiMap  $species | default "🐾" }}
+{{ $grad       := index $gradMap   $species | default "from-teal-400 to-sky-500" }}
+{{ $statusCls  := index $statusMap $status  | default "bg-slate-100 text-slate-500" }}
+
+<article class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl dark:shadow-slate-950/50 border border-slate-100 dark:border-slate-700/60 hover:border-teal-200 dark:hover:border-teal-700/60 transition-all duration-300 hover:-translate-y-1 flex flex-col">
+
+  {{/* Image / placeholder */}}
+  <div class="relative h-52 overflow-hidden bg-gradient-to-br {{ $grad }} flex-shrink-0">
+    {{ with .Params.image }}
+    <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy"
+         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+    {{ else }}
+    <div class="w-full h-full flex items-center justify-center">
+      <span class="text-8xl opacity-75 group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">{{ $emoji }}</span>
+    </div>
+    {{ end }}
+
+    <!-- Status badge -->
+    <span class="absolute top-3 right-3 px-2.5 py-1 text-xs font-bold rounded-full {{ $statusCls }} backdrop-blur-sm shadow-sm">
+      {{ if eq $status "available" }}✓ Available
+      {{ else if eq $status "pending" }}⏳ Pending
+      {{ else }}❤️ Adopted{{ end }}
+    </span>
+
+    <!-- Species icon -->
+    <span class="absolute top-3 left-3 w-9 h-9 flex items-center justify-center bg-white/90 dark:bg-slate-900/80 backdrop-blur rounded-xl text-lg shadow-sm">
+      {{ $emoji }}
+    </span>
+  </div>
+
+  {{/* Body */}}
+  <div class="p-5 flex flex-col flex-1">
+    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors mb-2 leading-tight">
+      {{ .Title }}
+    </h3>
+
+    <!-- Badges -->
+    <div class="flex flex-wrap gap-1.5 mb-3">
+      {{ with .Params.breed  }}<span class="text-xs px-2.5 py-0.5 bg-teal-50 dark:bg-teal-900/20 text-teal-700 dark:text-teal-400 rounded-full font-medium">{{ . }}</span>{{ end }}
+      {{ with .Params.age    }}<span class="text-xs px-2.5 py-0.5 bg-sky-50  dark:bg-sky-900/20  text-sky-700  dark:text-sky-400  rounded-full font-medium">{{ . }}</span>{{ end }}
+      {{ with .Params.gender }}<span class="text-xs px-2.5 py-0.5 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400 rounded-full font-medium">{{ . }}</span>{{ end }}
+    </div>
+
+    {{ with .Params.description | default .Summary }}
+    <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-4 leading-relaxed flex-1">{{ . | plainify | truncate 90 }}</p>
+    {{ end }}
+
+    <!-- CTA -->
+    <div class="mt-auto">
+    {{ if ne $status "adopted" }}
+    <a href="{{ .RelPermalink }}"
+       class="flex items-center justify-center gap-2 w-full py-2.5 bg-gradient-to-r from-teal-500 to-sky-500 text-white text-sm font-bold rounded-xl hover:from-teal-400 hover:to-sky-400 transition-all duration-200 shadow-sm hover:shadow-md group/btn">
+      <svg class="w-4 h-4 group-hover/btn:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+      </svg>
+      Meet {{ .Title }}
+    </a>
+    {{ else }}
+    <div class="w-full text-center py-2.5 bg-slate-100 dark:bg-slate-700 text-slate-400 dark:text-slate-500 text-sm font-semibold rounded-xl">
+      🏠 Already Adopted
+    </div>
+    {{ end }}
+    </div>
+  </div>
+</article>

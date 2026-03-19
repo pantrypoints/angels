@@ -1,0 +1,74 @@
+{{ define "main" }}
+<article class="max-w-3xl mx-auto px-4 py-12">
+  <!-- Breadcrumb -->
+  <nav class="flex items-center gap-2 text-sm text-slate-400 mb-8">
+    <a href="/" class="hover:text-teal-500 transition-colors">Home</a>
+    <span>/</span>
+    <a href="/blog/" class="hover:text-teal-500 transition-colors">Blog</a>
+    <span>/</span>
+    <span class="text-slate-600 dark:text-slate-300 truncate">{{ .Title }}</span>
+  </nav>
+
+  <!-- Header -->
+  <header class="mb-10">
+    {{ with .Params.image }}
+    <img src="{{ . }}" alt="{{ $.Title }}" class="w-full h-72 object-cover rounded-3xl mb-8 shadow-xl">
+    {{ end }}
+
+    <div class="flex flex-wrap gap-2 mb-4">
+      {{ range .Params.tags }}
+      <span class="px-3 py-1 text-xs font-bold tracking-wider uppercase rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300">{{ . }}</span>
+      {{ end }}
+    </div>
+
+    <h1 class="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white leading-tight mb-4">{{ .Title }}</h1>
+
+    {{ with .Params.description }}
+    <p class="text-xl text-slate-500 dark:text-slate-400 leading-relaxed mb-6">{{ . }}</p>
+    {{ end }}
+
+    <div class="flex items-center gap-5 py-5 border-y border-slate-200 dark:border-slate-700">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-400 to-sky-500 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+        {{ with .Params.author }}{{ substr . 0 1 }}{{ else }}A{{ end }}
+      </div>
+      <div>
+        <p class="font-semibold text-slate-900 dark:text-white text-sm">{{ with .Params.author }}{{ . }}{{ else }}Angel's Shelter Team{{ end }}</p>
+        <p class="text-slate-400 text-xs">{{ .Date.Format "January 2, 2006" }} · {{ math.Round (div (countwords .Content | float) 200.0) }} min read</p>
+      </div>
+      <div class="ml-auto flex items-center gap-3">
+        <a href="{{ .Site.Params.facebook }}" target="_blank" rel="noopener" class="text-slate-400 hover:text-teal-500 transition-colors" aria-label="Share on Facebook">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="content-area mb-12">
+    {{ .Content }}
+  </div>
+
+  <!-- Related Posts -->
+  {{ $related := (where (where .Site.RegularPages "Section" "blog") "Permalink" "ne" .Permalink) | first 3 }}
+  {{ with $related }}
+  <aside class="mt-16 pt-10 border-t border-slate-200 dark:border-slate-700">
+    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">More from the blog</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      {{ range . }}
+      <a href="{{ .RelPermalink }}" class="group block bg-slate-50 dark:bg-slate-800 rounded-xl overflow-hidden hover:shadow-md transition-all">
+        {{ with .Params.image }}
+        <img src="{{ . }}" alt="{{ $.Title }}" class="w-full h-32 object-cover">
+        {{ else }}
+        <div class="w-full h-32 bg-gradient-to-br from-teal-400 to-sky-500"></div>
+        {{ end }}
+        <div class="p-4">
+          <p class="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-teal-500 transition-colors line-clamp-2">{{ .Title }}</p>
+          <p class="text-xs text-slate-400 mt-1">{{ .Date.Format "Jan 2, 2006" }}</p>
+        </div>
+      </a>
+      {{ end }}
+    </div>
+  </aside>
+  {{ end }}
+</article>
+{{ end }}

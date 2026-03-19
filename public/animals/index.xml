@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Animals on Angel&#39;s Shelter</title>
+    <link>http://localhost:1313/animals/</link>
+    <description>Recent content in Animals on Angel&#39;s Shelter</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>© 2026 Angel&#39;s Shelter. All rights reserved.</copyright>
+    <lastBuildDate>Fri, 17 Dec 2021 11:22:16 +0600</lastBuildDate>
+    <atom:link href="http://localhost:1313/animals/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Black Cat 1</title>
+      <link>http://localhost:1313/animals/cat-black/</link>
+      <pubDate>Fri, 17 Dec 2021 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/animals/cat-black/</guid>
+      <description>&lt;p&gt;Please adopt him if you are able to.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Black Cat 2</title>
+      <link>http://localhost:1313/animals/cat-black2/</link>
+      <pubDate>Fri, 17 Dec 2021 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/animals/cat-black2/</guid>
+      <description>&lt;p&gt;Please adopt him if you are able to.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>White Kitten</title>
+      <link>http://localhost:1313/animals/kitten-white/</link>
+      <pubDate>Fri, 17 Dec 2021 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/animals/kitten-white/</guid>
+      <description>&lt;p&gt;Please adopt him if you are able to.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Dog with Eye Problem</title>
+      <link>http://localhost:1313/animals/dog-eye/</link>
+      <pubDate>Wed, 17 Nov 2021 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/animals/dog-eye/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>White Dog</title>
+      <link>http://localhost:1313/animals/dog-white/</link>
+      <pubDate>Wed, 17 Nov 2021 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/animals/dog-white/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Brownie</title>
+      <link>http://localhost:1313/animals/dog-black/</link>
+      <pubDate>Sun, 17 Oct 2021 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/animals/dog-black/</guid>
+      <description>&lt;p&gt;Brownie was brought to us because his owners cannot handle him. The barangay was called to get him.&lt;/p&gt;&#xA;&lt;p&gt;Our guess was he was tied up and locked from birth, breeding bad behavior. So being free is new to him. We&amp;rsquo;re glad to see his behavior improve after coming to our shelter.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orange Cat</title>
+      <link>http://localhost:1313/animals/cat-orange/</link>
+      <pubDate>Thu, 17 Oct 2019 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/animals/cat-orange/</guid>
+      <description>&lt;p&gt;Please adopt him if you are able to.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Orange Cat 2</title>
+      <link>http://localhost:1313/animals/cat-orange2/</link>
+      <pubDate>Thu, 17 Oct 2019 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/animals/cat-orange2/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

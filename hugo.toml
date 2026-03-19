@@ -1,0 +1,49 @@
+baseURL = "https://angels.pantrypoints.com"
+languageCode = "en-us"
+title = "Angel's Shelter"
+copyright = "© 2026 Angel's Shelter. All rights reserved."
+enableRobotsTXT = true
+enableEmoji = true
+summaryLength = 40
+
+[params]
+  description = "We rescue, rehabilitate, and rehome animals in need. Every pet deserves a loving forever home."
+  tagline = "Every Animal Deserves a Forever Home"
+  facebook = "https://www.facebook.com/p/Angels-Shelter-100081656782516/"
+  email = ""
+  phone = ""
+  video = "/dog.mp4"
+  address = "Binan, Laguna, Philippines"
+
+[build]
+  writeStats = true
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    noClasses = false
+
+[[menu.main]]
+  name = "Animals"
+  url = "/animals/"
+  weight = 1
+
+[[menu.main]]
+  name = "Blog"
+  url = "/blog/"
+  weight = 2
+
+[[menu.main]]
+  name = "Events"
+  url = "/events/"
+  weight = 3
+
+[[menu.main]]
+  name = "FAQ"
+  url = "/faq/"
+  weight = 4

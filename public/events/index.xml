@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Events on Angel&#39;s Shelter</title>
+    <link>http://localhost:1313/events/</link>
+    <description>Recent content in Events on Angel&#39;s Shelter</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>© 2026 Angel&#39;s Shelter. All rights reserved.</copyright>
+    <lastBuildDate>Sat, 07 May 2022 11:22:16 +0600</lastBuildDate>
+    <atom:link href="http://localhost:1313/events/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Singing and Art at Capri Island Vegan Cafe</title>
+      <link>http://localhost:1313/events/2022-05-07/</link>
+      <pubDate>Sat, 07 May 2022 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/events/2022-05-07/</guid>
+      <description>&lt;p&gt;Guiller Lagac also did silkscreen printing during the event. Get your shirt printed with our logo!&lt;/p&gt;&#xA;&lt;p&gt;Capri Island Vegan Cafe is at 289 Mabini street San Pedro Laguna, Philippines 4023&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Food Rescue PH</title>
+      <link>http://localhost:1313/events/2022-02-02/</link>
+      <pubDate>Wed, 02 Feb 2022 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/events/2022-02-02/</guid>
+      <description>&lt;p&gt;Food Co via Food Rescue PH donated food. Thank you so much!&lt;/p&gt;&#xA;&lt;p&gt;We do food rescue whenever there is excess from the markets or suppliers. These go directly to the community. The food unfit for humans go to our animals or as compost for our organic farm.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Kiwanis Club</title>
+      <link>http://localhost:1313/events/2022-02-14/</link>
+      <pubDate>Wed, 02 Feb 2022 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/events/2022-02-14/</guid>
+      <description>&lt;p&gt;The Kiwanis Club is a service group that helps communities. They came by to teach the kids who did some art work.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Visit by Mr. Panya</title>
+      <link>http://localhost:1313/events/2022-03-31/</link>
+      <pubDate>Thu, 17 Oct 2019 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/events/2022-03-31/</guid>
+      <description>&lt;p&gt;Thank you Mr. Panya Boonsrithum for choosing to celebrate with our partners and little helpers at the shelter.&lt;/p&gt;&#xA;&lt;p&gt;Thank you Ma&amp;rsquo;am Lilia for hosting the party.&lt;/p&gt;&#xA;&lt;p&gt;You can celebrate more meaningfully and get to educate the kids more about taking care of animals, environment and eating a plant based meal by giving a simple birthday package celebration thru our partner vegan and vegetarian friendly cafe, CAPRI Island cafe.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

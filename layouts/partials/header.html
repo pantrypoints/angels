@@ -1,0 +1,106 @@
+<header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-teal-100 dark:border-teal-900/40 transition-all duration-300" id="site-header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group flex-shrink-0">
+        <div class="w-10 h-10 lg:w-11 lg:h-11 rounded-2xl bg-gradient-to-br from-teal-400 via-teal-500 to-sky-500 flex items-center justify-center shadow-lg shadow-teal-200/60 dark:shadow-teal-900/40 group-hover:scale-105 group-hover:rotate-3 transition-all duration-300">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 64 64" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="20" cy="14" rx="7" ry="9"/>
+            <ellipse cx="44" cy="14" rx="7" ry="9"/>
+            <ellipse cx="10" cy="33" rx="6" ry="8"/>
+            <ellipse cx="54" cy="33" rx="6" ry="8"/>
+            <ellipse cx="32" cy="46" rx="18" ry="14"/>
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <div class="text-lg lg:text-xl font-bold text-teal-600 dark:text-teal-400 leading-tight tracking-tight">Angel's Shelter</div>
+          <div class="text-xs text-sky-500 dark:text-sky-400 font-medium -mt-0.5">Every pet deserves love 🐾</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-0.5 lg:gap-1">
+        {{ $currentSection := .Section }}
+        {{ range .Site.Menus.main }}
+        {{ $isActive := eq $currentSection (lower .Name) }}
+        <a href="{{ .URL }}"
+           class="px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200
+           {{ if $isActive }}bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300{{ else }}text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-teal-900/20 hover:text-teal-700 dark:hover:text-teal-300{{ end }}">
+          {{ .Name }}
+        </a>
+        {{ end }}
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-1 sm:gap-2">
+        <!-- Search -->
+        <button id="search-toggle"
+                class="p-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-teal-50 dark:hover:bg-teal-900/20 hover:text-teal-600 dark:hover:text-teal-300 transition-all duration-200"
+                aria-label="Search" title="Search (Ctrl+K)">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle"
+                onclick="asToggleTheme()"
+                class="p-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-teal-50 dark:hover:bg-teal-900/20 hover:text-teal-600 dark:hover:text-teal-300 transition-all duration-200"
+                aria-label="Toggle dark mode">
+          <svg data-theme-icon="sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg data-theme-icon="moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <!-- Adopt CTA (desktop only) -->
+        <a href="/animals/" class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-teal-500 to-sky-500 text-white text-sm font-bold rounded-xl hover:from-teal-600 hover:to-sky-600 transition-all duration-200 shadow-md shadow-teal-200/50 dark:shadow-teal-900/30 hover:shadow-lg hover:-translate-y-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+          Adopt Now
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-toggle" class="md:hidden p-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-teal-50 dark:hover:bg-teal-900/20 transition-colors" aria-label="Open menu">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden pb-4 border-t border-teal-100 dark:border-teal-900/40 pt-3 mt-0">
+      <nav class="flex flex-col gap-1 mb-3">
+        {{ range .Site.Menus.main }}
+        <a href="{{ .URL }}" class="flex items-center px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-teal-900/20 hover:text-teal-700 dark:hover:text-teal-300 transition-colors">
+          {{ .Name }}
+        </a>
+        {{ end }}
+      </nav>
+      <a href="/animals/" class="flex items-center justify-center gap-2 mx-0 py-3 bg-gradient-to-r from-teal-500 to-sky-500 text-white text-sm font-bold rounded-xl">
+        🐾 Adopt Now
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Mobile menu toggle
+  var mobileToggle = document.getElementById('mobile-menu-toggle');
+  var mobileMenu   = document.getElementById('mobile-menu');
+  var iconOpen     = document.getElementById('menu-icon-open');
+  var iconClose    = document.getElementById('menu-icon-close');
+  mobileToggle && mobileToggle.addEventListener('click', function() {
+    var hidden = mobileMenu.classList.toggle('hidden');
+    iconOpen.classList.toggle('hidden', !hidden);
+    iconClose.classList.toggle('hidden', hidden);
+  });
+</script>
