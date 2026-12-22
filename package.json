@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "description": "Angel's Shelter — Animal Rescue & Adoption",
   "scripts": {
-    "dev": "concurrently \"bun run tw:watch\" \"hugo server --disableFastRender --bind 0.0.0.0\"",
-    "build": "bun run tw:build && hugo --minify",
+    "dev": "concurrently \"bun run dev:css\" \"bun run dev:hugo\"",
+    "dev:hugo": "hugo server --buildDrafts --renderToMemory",
+    "build": "bun run build:css && hugo --gc --minify --cleanDestinationDir",
     "tw:watch": "bunx @tailwindcss/cli -i ./assets/css/input.css -o ./static/css/main.css --watch",
     "tw:build": "bunx @tailwindcss/cli -i ./assets/css/input.css -o ./static/css/main.css --minify"
   },
