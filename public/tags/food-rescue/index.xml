@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Food Rescue on Angel&#39;s Shelter</title>
+    <link>http://localhost:1313/tags/food-rescue/</link>
+    <description>Recent content in Food Rescue on Angel&#39;s Shelter</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>© 2026 Angel&#39;s Shelter. All rights reserved.</copyright>
+    <lastBuildDate>Wed, 02 Feb 2022 11:22:16 +0600</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/food-rescue/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Food Rescue PH</title>
+      <link>http://localhost:1313/events/2022-02-02/</link>
+      <pubDate>Wed, 02 Feb 2022 11:22:16 +0600</pubDate>
+      <guid>http://localhost:1313/events/2022-02-02/</guid>
+      <description>&lt;p&gt;Food Co via Food Rescue PH donated food. Thank you so much!&lt;/p&gt;&#xA;&lt;p&gt;We do food rescue whenever there is excess from the markets or suppliers. These go directly to the community. The food unfit for humans go to our animals or as compost for our organic farm.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
